@@ -1,0 +1,19 @@
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Private data and generated tables
+data/*.csv
+data/*.xlsx
+*.csv
+*.xlsx
+
+# Common notebook and plot outputs
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# Optional local outputs
+results/
+output/
