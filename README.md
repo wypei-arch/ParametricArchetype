@@ -36,6 +36,7 @@ The model can be adapted to other countries, but only after preprocessing the lo
 
 - `src/model.py`: the core distance-based model.
 - `src/train.py`: reusable training script with command-line arguments.
+- `src/train_incremental.py`: incremental training to evaluate performance across different data sizes.
 - `src/cluster_sampling.py`: reusable archetype selection workflow.
 - `src/data_utils.py`: shared loading and preprocessing helpers.
 - `data/README.md`: place your private CSV/XLSX files here locally.
@@ -73,3 +74,13 @@ Example:
 python -m src.cluster_sampling --data my_buildings.csv --feature-columns construction_year,height,Type_code,k,footprint_area --target-column CUI
 python -m src.train --data my_buildings.csv --feature-columns construction_year,height,Type_code,k,footprint_area --target-column CUI
 ```
+
+### Incremental Training (optional)
+
+If you want to evaluate how the model's performance changes as you increase the amount of training data, use the incremental training script:
+
+```bash
+python -m src.train_incremental --data my_buildings.csv --feature-columns construction_year,height,Type_code,k,footprint_area --target-column CUI --train-size-step 5
+```
+
+This will train the model multiple times, starting with 5 samples and incrementing by 5 each time until all available training data is used. It outputs a summary CSV showing the best MSE and L1 loss for each training size.
