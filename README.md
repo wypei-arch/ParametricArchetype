@@ -1,6 +1,6 @@
 # Parametric Archetype Model
 
-This folder is a GitHub-ready export of the project code with the private CSV/XLSX database excluded.
+This folder is an export of the project code with the private CSV/XLSX database excluded.
 
 The model was trained on Singapore building databases, but the code now accepts any user database as long as the user provides the feature and target column names.
 
