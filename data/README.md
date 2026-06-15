@@ -9,4 +9,3 @@ Expected inputs from the notebooks:
 - `Singapore_data_clean.csv`
 - optional derived files such as `selected_samples_centers.csv`
 
-These files are intentionally excluded from version control.
